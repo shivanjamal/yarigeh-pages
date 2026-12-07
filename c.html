@@ -30,7 +30,7 @@
   <small>ئەگەر ئەپ ڤەنەبوو، پشتی داگرتنێ ڤێ لینکێ دیسا ڤەکە.</small>
 </div>
 <script>
-  var GAMES = {"quiz": "کویز", "flags": "ئالا و ناڤ", "capital": "پایتەخت", "shape": "وەلات ل سەر نەخشێ", "tf": "ڕاست یان خەلەت", "who": "ئەو کی یە؟", "odd": "کیژ ژ وان نە یە؟", "history": "ڕێزکرنا دیرۆکێ", "english": "ئینگلیزی فێربە", "finish": "پەندێ تەمام بکە", "scramble": "پەیڤێن تێکەل", "wsearch": "پەیڤێن ڤەشارتی", "hangman": "هەڤت هەوڵ", "math": "حسابا ب لەز", "memory": "بیرهاتن", "sudoku": "سودۆکۆ", "g2048": "٢٠٤٨", "blocks": "بلوکان ڕێک بێخە", "mines": "مین", "snake": "مار", "fly": "تەیرێ بفڕینە", "simon": "ڕیزا ڕەنگان", "moles": "مشکان بگرە", "colors": "ڕەنگ و پەیڤ", "puzzle": "هەژمارەیا وێنەیەکێ", "photo": "وێنەیێ بناسە", "four": "چار ل سەر ئێک ڕێزێ", "reaction": "لەزا تە", "riddle": "مامک", "real": "پەند یان AI؟"};
+  var GAMES = {"quiz": "کویز", "flags": "ئالا و ناڤ", "capital": "پایتەخت", "shape": "وەلات ل سەر نەخشێ", "tf": "ڕاست یان خەلەت", "who": "ئەو کی یە؟", "odd": "کیژ ژ وان نە یە؟", "history": "ڕێزکرنا دیرۆکێ", "english": "ئینگلیزی فێربە", "finish": "پەندێ تەمام بکە", "scramble": "پەیڤێن تێکەل", "wsearch": "پەیڤێن ڤەشارتی", "hangman": "هەڤت هەوڵ", "math": "حسابا ب لەز", "memory": "بیرهاتن", "sudoku": "سودۆکۆ", "g2048": "٢٠٤٨", "blocks": "بلوکان ڕێک بێخە", "mines": "مین", "snake": "مار", "fly": "تەیرێ بفڕینە", "simon": "ڕیزا ڕەنگان", "moles": "مشکان بگرە", "colors": "ڕەنگ و پەیڤ", "puzzle": "هەژمارەیا وێنەیەکێ", "photo": "وێنەیێ بناسە", "four": "چار ل سەر ئێک ڕێزێ", "reaction": "لەزا تە", "riddle": "مامک", "real": "پەند یان AI؟", "provinces": "پارێزگەهێن کوردستانێ", "music": "ئامێرێن موزیکێ"};
   var q = new URLSearchParams(location.search);
   var g = (q.get('g') || '').replace(/[^a-z0-9]/g, '');
   var s = String(parseInt(q.get('s') || '0', 10) || 0);
@@ -41,6 +41,19 @@
   document.getElementById('score').textContent = kn(s);
   var deep = 'yarigeh://challenge?g=' + encodeURIComponent(g) + '&s=' + s + '&n=' + encodeURIComponent(n);
   document.getElementById('open').href = deep;
+  var r = (q.get('r') || '').replace(/\D/g, '').slice(0, 6);
+  if (r.length === 6) {
+    document.title = 'کێبڕکێیا ڕاستەوخۆ ل یاریگەهێ';
+    document.querySelector('.icon').textContent = '⚡';
+    document.querySelector('h1').textContent = 'کێبڕکێیا ڕاستەوخۆ';
+    document.getElementById('game').textContent = 'هەڤالێ تە ل هیڤیا تە یە د ژوورێ دا';
+    document.getElementById('who').textContent = 'کۆدێ ژوورێ:';
+    document.getElementById('score').textContent = kn(r);
+    document.querySelector('.card p:not(.game)').textContent = 'ب لەز وەرە، بەری یاری دەستپێبکەت!';
+    document.getElementById('open').textContent = 'یاریگەهێ ڤەکە و بچە ژوورێ';
+    deep = 'yarigeh://live?code=' + r;
+    document.getElementById('open').href = deep;
+  }
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) setTimeout(function () { location.href = deep; }, 400);
 </script>
 </body>

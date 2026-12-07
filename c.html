@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ململانێ ل یاریگەهێ</title>
+<meta property="og:title" content="⚔️ ململانێ ل یاریگەهێ">
+<meta property="og:description" content="هەڤالێ تە ئەنجامەک ئینا. تو دشێی ببەزینی؟">
+<style>
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(160deg,#3D35F5,#7c5cff 60%,#ff5ec4);color:#fff;padding:24px}
+  .card{width:100%;max-width:380px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:28px 22px;text-align:center;backdrop-filter:blur(10px)}
+  .icon{font-size:56px} h1{font-size:24px;margin:8px 0 4px} .game{opacity:.85;margin:0 0 14px}
+  .score{font-size:64px;font-weight:900;color:#ffc914;margin:6px 0} .who{font-size:18px;font-weight:700}
+  a.btn{display:block;margin-top:14px;padding:15px;border-radius:999px;text-decoration:none;font-weight:800;font-size:17px}
+  .open{background:#fff;color:#3D35F5} .store{background:rgba(0,0,0,.25);color:#fff}
+  small{display:block;margin-top:14px;opacity:.75;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon">⚔️</div>
+  <h1>ململانێ ل یاریگەهێ</h1>
+  <p class="game" id="game"></p>
+  <div class="who" id="who"></div>
+  <div class="score" id="score"></div>
+  <p>تو دشێی ببەزینی؟</p>
+  <a class="btn open" id="open" href="#">یاریگەهێ ڤەکە و ململانێ بکە</a>
+  <a class="btn store" href="https://apps.apple.com/app/id6842641031">ئەپ نینە؟ ژ App Store دابگرە</a>
+  <small>ئەگەر ئەپ ڤەنەبوو، پشتی داگرتنێ ڤێ لینکێ دیسا ڤەکە.</small>
+</div>
+<script>
+  var GAMES = {"quiz": "کویز", "flags": "ئالا و ناڤ", "capital": "پایتەخت", "shape": "وەلات ل سەر نەخشێ", "tf": "ڕاست یان خەلەت", "who": "ئەو کی یە؟", "odd": "کیژ ژ وان نە یە؟", "history": "ڕێزکرنا دیرۆکێ", "english": "ئینگلیزی فێربە", "finish": "پەندێ تەمام بکە", "scramble": "پەیڤێن تێکەل", "wsearch": "پەیڤێن ڤەشارتی", "hangman": "هەڤت هەوڵ", "math": "حسابا ب لەز", "memory": "بیرهاتن", "sudoku": "سودۆکۆ", "g2048": "٢٠٤٨", "blocks": "بلوکان ڕێک بێخە", "mines": "مین", "snake": "مار", "fly": "تەیرێ بفڕینە", "simon": "ڕیزا ڕەنگان", "moles": "مشکان بگرە", "colors": "ڕەنگ و پەیڤ", "puzzle": "هەژمارەیا وێنەیەکێ", "photo": "وێنەیێ بناسە", "four": "چار ل سەر ئێک ڕێزێ", "reaction": "لەزا تە", "riddle": "مامک", "real": "پەند یان AI؟"};
+  var q = new URLSearchParams(location.search);
+  var g = (q.get('g') || '').replace(/[^a-z0-9]/g, '');
+  var s = String(parseInt(q.get('s') || '0', 10) || 0);
+  var n = (q.get('n') || 'هەڤالەک').slice(0, 30);
+  var kn = function (x) { return x.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+  document.getElementById('game').textContent = GAMES[g] ? '«' + GAMES[g] + '»' : '';
+  document.getElementById('who').textContent = n + ' ئینا:';
+  document.getElementById('score').textContent = kn(s);
+  var deep = 'yarigeh://challenge?g=' + encodeURIComponent(g) + '&s=' + s + '&n=' + encodeURIComponent(n);
+  document.getElementById('open').href = deep;
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) setTimeout(function () { location.href = deep; }, 400);
+</script>
+</body>
+</html>
